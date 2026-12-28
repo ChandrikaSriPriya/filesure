@@ -1,0 +1,19 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+
+# Local secrets & private Firebase credentials (never commit)
+.env
+.env.*
+*.local.js
+*serviceAccount*.json
+*firebase-adminsdk*.json

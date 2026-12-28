@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Profile — Company Story</title>
+  <meta name="description" content="Protected user profile for Company Story." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script type="module" src="js/profilePage.js"></script>
+</head>
+<body>
+  <header class="profile-topbar">
+    <div class="profile-topbar__inner">
+      <a href="index.html" class="auth-brand" style="color:var(--navy);">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="profBrandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0A162E"/>
+              <stop offset="60%" stop-color="#1D4ED8"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+          </defs>
+          <rect width="28" height="28" rx="8" fill="url(#profBrandGrad)" />
+          <path d="M6.8 18L11.4 13.4L14.8 16L21 9.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="21" cy="9.6" r="2.2" fill="#34D399" />
+        </svg>
+        <span>
+          <span class="auth-brand__name" style="color:var(--navy);">Company Story</span>
+          <span class="auth-brand__tag" style="color:var(--teal);">Account Profile</span>
+        </span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <a href="index.html" class="btn-outline" style="width:auto;padding:0.46rem 0.9rem;text-decoration:none;">← Dashboard</a>
+        <button type="button" class="btn-danger-outline" id="profileLogoutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="profile-loading" id="profileLoadingState">
+    <span class="btn-spinner" aria-hidden="true"></span>
+    <span>Verifying authenticated session…</span>
+  </div>
+
+  <main class="profile-container" id="profileMainContent" hidden>
+    <div class="auth-alert" id="profileFeedback" role="alert" aria-live="polite" hidden></div>
+
+    <section class="profile-hero" aria-label="Account summary">
+      <div class="profile-identity">
+        <div class="profile-avatar" id="profileAvatar">—</div>
+        <div>
+          <h1 class="profile-name" id="profileDisplayName">—</h1>
+          <p class="profile-email" id="profileEmail">—</p>
+          <span class="profile-badge profile-badge--verified" id="profileVerifyBadge">Verified</span>
+        </div>
+      </div>
+      <a href="index.html" class="btn-demo" style="width:auto;margin:0;">Open Tarangini Dashboard →</a>
+    </section>
+
+    <div class="profile-grid">
+      <article class="profile-card profile-card--blue">
+        <h2 class="profile-card__title">Update Display Name</h2>
+        <p class="profile-card__sub">Changes are saved directly to your Firebase Authentication profile.</p>
+        <form id="updateNameForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="displayNameInput">Display name</label>
+            <input class="form-input" type="text" id="displayNameInput" name="displayName" required minlength="2" maxlength="60" placeholder="Enter full name" />
+            <p class="field-error" id="displayNameError" hidden></p>
+          </div>
+          <button type="submit" class="btn-primary" id="saveNameBtn">Save Changes</button>
+        </form>
+      </article>
+
+      <article class="profile-card profile-card--purple">
+        <h2 class="profile-card__title">Account Details</h2>
+        <p class="profile-card__sub">Live session metadata reported by Firebase Authentication.</p>
+        <dl class="profile-meta-list">
+          <div class="profile-meta-row"><dt>Email verification</dt><dd id="metaVerified">—</dd></div>
+          <div class="profile-meta-row"><dt>Sign-in provider</dt><dd id="metaProvider">—</dd></div>
+          <div class="profile-meta-row"><dt>Account created</dt><dd id="metaCreated">—</dd></div>
+          <div class="profile-meta-row"><dt>Last sign-in</dt><dd id="metaLastSignIn">—</dd></div>
+        </dl>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

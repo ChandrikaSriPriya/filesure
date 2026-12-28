@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Story — Tarangini Packaging Private Limited</title>
+  <meta
+    name="description"
+    content="Financial intelligence dossier transforming raw company filings into structured performance, timeline, risk, and data-quality insights."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+    defer
+  ></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- 1. PREMIUM TOP NAVIGATION -->
+    <header class="topbar" role="banner">
+      <div class="container topbar__inner">
+        <div class="topbar__left">
+          <a href="#overview" class="brand" data-section-target="overview" aria-label="Company Story Home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <defs>
+                  <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0A162E"/>
+                    <stop offset="60%" stop-color="#1D4ED8"/>
+                    <stop offset="100%" stop-color="#0D9488"/>
+                  </linearGradient>
+                </defs>
+                <rect width="28" height="28" rx="8" fill="url(#brandGrad)" />
+                <path d="M6.8 18L11.4 13.4L14.8 16L21 9.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="21" cy="9.6" r="2.2" fill="#34D399" />
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">Company Story</span>
+              <span class="brand__tagline">Intelligence Dossier</span>
+            </span>
+          </a>
+
+          <span class="topbar__divider" aria-hidden="true"></span>
+
+          <button type="button" class="topbar__company-pill" data-section-target="overview" title="Return to company overview">
+            <span class="topbar__company-dot" aria-hidden="true"></span>
+            <span class="topbar__company-name" id="topbarCompanyName">Loading dossier…</span>
+          </button>
+        </div>
+
+        <div class="topbar__right">
+          <button
+            type="button"
+            class="topbar__search-trigger"
+            data-section-target="filing-explorer"
+            aria-label="Search filings in Filing Explorer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>Search filings</span>
+          </button>
+
+          <div class="meta-pill" id="dataSourceIndicator" role="status" aria-live="polite">
+            <span class="meta-pill__dot" id="dataSourceDot" aria-hidden="true"></span>
+            <span class="meta-pill__value" id="dataSourceValue">Loading…</span>
+          </div>
+
+          <a href="auth.html" class="topbar-auth-btn" id="topbarAuthBtn" aria-label="Sign in or view account profile">
+            <span class="topbar-auth-avatar" id="topbarAuthAvatar" hidden></span>
+            <span id="topbarAuthLabel">Sign in</span>
+          </a>
+
+          <button
+            type="button"
+            class="mobile-nav-toggle"
+            id="mobileNavToggle"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+            aria-label="Open navigation menu"
+          >
+            <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile dashboard sections" hidden>
+        <div class="container mobile-drawer__inner">
+          <div class="mobile-drawer__meta">
+            <div class="mobile-drawer__meta-row">
+              <span class="text-muted">Data source</span>
+              <span id="mobileDataSourceValue">—</span>
+            </div>
+            <div class="mobile-drawer__meta-row">
+              <span class="text-muted">Latest filing</span>
+              <span id="mobileLastUpdatedValue">—</span>
+            </div>
+          </div>
+          <div class="mobile-drawer__links" role="list">
+            <button type="button" class="mobile-nav-link is-active" data-section-target="overview">Overview</button>
+            <button type="button" class="mobile-nav-link" data-section-target="financial-performance">Financial Performance</button>
+            <button type="button" class="mobile-nav-link" data-section-target="company-timeline">Company Timeline</button>
+            <button type="button" class="mobile-nav-link" data-section-target="risk-insights">Risk &amp; Insights</button>
+            <button type="button" class="mobile-nav-link" data-section-target="data-quality">Data Quality</button>
+            <button type="button" class="mobile-nav-link" data-section-target="filing-explorer">Filing Explorer</button>
+            <a href="auth.html" class="mobile-nav-link mobile-auth-link" id="mobileAuthLink">Sign in / Account</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Subtle Loading Bar -->
+    <div class="loading-bar" id="loadingBanner" role="status" aria-live="polite">
+      <div class="container loading-bar__inner">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span>Processing filings and building company dossier…</span>
+      </div>
+    </div>
+
+    <!-- Error / Notice Banner -->
+    <div class="notice-banner" id="loadNoticeBanner" role="alert" hidden>
+      <div class="container notice-banner__inner">
+        <div class="notice-banner__content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+          </svg>
+          <div>
+            <strong id="loadNoticeTitle">Notice</strong>
+            <span id="loadNoticeMessage"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. HERO SECTION — COMPANY IDENTITY -->
+    <section class="hero" aria-labelledby="companyNameHeading">
+      <div class="container hero__inner">
+        <div class="hero__main">
+          <div class="hero__eyebrow">
+            <span class="badge badge--entity" id="companyEntityBadge">—</span>
+            <span class="hero__updated">Latest filing: <strong id="lastUpdatedValue">—</strong></span>
+            <span class="badge badge--neutral" id="companyStatusBadge" hidden></span>
+          </div>
+
+          <div class="hero__title-wrap">
+            <div class="company-monogram" id="companyMonogram" aria-hidden="true">—</div>
+            <div>
+              <h1 class="hero__title" id="companyNameHeading">Loading company dossier…</h1>
+              <p class="hero__summary" id="companyOverviewText">
+                Reading verified filing records and generating executive narrative…
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Actions for First-Time Visitors -->
+          <div class="hero__actions">
+            <button type="button" class="btn-primary-navy" data-section-target="financial-performance">
+              Explore Financials →
+            </button>
+            <button type="button" class="btn-secondary" id="heroReviewIssuesBtn" data-section-target="risk-insights">
+              Review priority findings
+            </button>
+          </div>
+
+          <!-- Visual Company History Ribbon -->
+          <div class="history-ribbon-wrap">
+            <span class="history-ribbon__hint">Key milestones — click any step to inspect the filing:</span>
+            <div class="history-ribbon" id="heroHistoryRibbon" aria-label="Company history highlights"></div>
+          </div>
+        </div>
+
+        <aside class="hero__stats" aria-label="Key dossier metadata">
+          <div class="hero-stat">
+            <span class="hero-stat__label">Incorporated</span>
+            <span class="hero-stat__value" id="factIncorporatedDate">—</span>
+            <span class="hero-stat__sub" id="factCompanyAge"></span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Initial Capital</span>
+            <span class="hero-stat__value tabular-nums" id="factInitialCapital">—</span>
+            <span class="hero-stat__sub" id="factInitialCapitalNote">Baseline equity</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Filings Analyzed</span>
+            <span class="hero-stat__value tabular-nums" id="heroFilingsCount">—</span>
+            <span class="hero-stat__sub" id="heroFilingsMeta">Cleaned records</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Financial Years</span>
+            <span class="hero-stat__value tabular-nums" id="heroYearsCount">—</span>
+            <span class="hero-stat__sub" id="heroYearsMeta">Normalized INR</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. PRIMARY SECTION NAVIGATION -->
+    <div class="subnav-wrapper">
+      <div class="container">
+        <nav class="subnav" aria-label="Dashboard sections">
+          <div class="subnav__list" role="tablist" aria-label="Company Story views">
+            <button type="button" class="subnav__tab is-active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-section-target="overview">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Overview</span>
+            </button>
+
+            <button type="button" class="subnav__tab" role="tab" id="tab-financial-performance" aria-controls="panel-financial-performance" aria-selected="false" tabindex="-1" data-section-target="financial-performance">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="M7 15l4-4 3 3 5-6" />
+              </svg>
+              <span>Financial Performance</span>
+            </button>
+
+            <button type="button" class="subnav__tab" role="tab" id="tab-company-timeline" aria-controls="panel-company-timeline" aria-selected="false" tabindex="-1" data-section-target="company-timeline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+              <span>Company Timeline</span>
+            </button>
+
+            <button type="button" class="subnav__tab" role="tab" id="tab-risk-insights" aria-controls="panel-risk-insights" aria-selected="false" tabindex="-1" data-section-target="risk-insights">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l8 4v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7l8-4z" />
+                <line x1="12" y1="8.5" x2="12" y2="12.5" />
+                <circle cx="12" cy="15.8" r="0.6" fill="currentColor" />
+              </svg>
+              <span>Risk &amp; Insights</span>
+            </button>
+
+            <button type="button" class="subnav__tab" role="tab" id="tab-data-quality" aria-controls="panel-data-quality" aria-selected="false" tabindex="-1" data-section-target="data-quality">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span>Data Quality</span>
+            </button>
+
+            <button type="button" class="subnav__tab" role="tab" id="tab-filing-explorer" aria-controls="panel-filing-explorer" aria-selected="false" tabindex="-1" data-section-target="filing-explorer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span>Filing Explorer</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 4. MAIN CONTENT -->
+    <main class="main" id="main-content" aria-busy="true">
+      <div class="container">
+        <!-- =================== TAB 1: OVERVIEW =================== -->
+        <section class="view-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-section-panel="overview">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Executive Overview</h2>
+              <p class="section-subtitle">Key financial trajectory, signals, and verified corporate milestones at a glance.</p>
+            </div>
+            <span class="status-chip" id="overviewDatasetStatus">Loading dataset…</span>
+          </div>
+
+          <!-- Asymmetric Featured Financial KPIs with Sparklines -->
+          <div class="unit-advisory" id="overviewUnitAdvisory" role="note" hidden></div>
+          <div class="overview-kpi-layout section-gap" id="overviewKpiGrid" aria-label="Headline financial metrics">
+            <article class="card kpi-hero kpi-hero--featured">
+              <div class="kpi-skeleton" aria-hidden="true"></div>
+            </article>
+            <article class="card kpi-hero">
+              <div class="kpi-skeleton" aria-hidden="true"></div>
+            </article>
+            <article class="card kpi-hero">
+              <div class="kpi-skeleton" aria-hidden="true"></div>
+            </article>
+            <article class="card kpi-hero">
+              <div class="kpi-skeleton" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <!-- Primary Grid: Trajectory Chart + Signal Pulse -->
+          <div class="grid-asymmetric section-gap">
+            <article class="card card-accent--blue">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Financial Trajectory</h3>
+                  <p class="card__subtitle">Revenue and net profit/loss in INR · Gaps indicate missing filings</p>
+                </div>
+                <div class="series-toggles" id="overviewSeriesToggles" role="group" aria-label="Toggle chart series">
+                  <button type="button" class="series-toggle is-active" data-overview-series="both">Revenue &amp; Profit</button>
+                  <button type="button" class="series-toggle" data-overview-series="revenue">Revenue</button>
+                  <button type="button" class="series-toggle" data-overview-series="profit">Profit</button>
+                </div>
+              </div>
+              <div class="chart-stage chart-stage--lg">
+                <canvas id="overviewTrendChart" aria-label="Overview financial trajectory chart" role="img"></canvas>
+                <div class="empty-state" id="overviewTrendEmpty" hidden>
+                  <h4 class="empty-state__title">No financial periods available</h4>
+                  <p class="empty-state__desc">Add accounts filings in <code>data/filings.json</code> to visualize revenue and profitability.</p>
+                </div>
+              </div>
+              <div class="card__footer-link">
+                <span class="badge badge--neutral" id="overviewTrendBadge">—</span>
+                <button type="button" class="btn-link" data-section-target="financial-performance">Open full financial analytics →</button>
+              </div>
+            </article>
+
+            <div class="stack-gap">
+              <article class="card card-accent--coral">
+                <div class="card__header">
+                  <div>
+                    <h3 class="card__title">Signal Pulse</h3>
+                    <p class="card__subtitle">Active findings across filings</p>
+                  </div>
+                  <button type="button" class="btn-link" data-section-target="risk-insights">Review all →</button>
+                </div>
+                <div id="overviewSignalSummary"></div>
+              </article>
+
+              <article class="card card-accent--emerald">
+                <div class="card__header">
+                  <div>
+                    <h3 class="card__title">Data Trust</h3>
+                    <p class="card__subtitle">Automated cleaning &amp; audit checks</p>
+                  </div>
+                  <button type="button" class="btn-link" data-section-target="data-quality">View report →</button>
+                </div>
+                <div id="overviewDataTrust"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Secondary Row: Milestones + Corporate Fact Sheet -->
+          <div class="grid-two">
+            <article class="card card-accent--teal">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Recent Milestones</h3>
+                  <p class="card__subtitle">Latest documented company events</p>
+                </div>
+                <button type="button" class="btn-link" data-section-target="company-timeline">Full timeline →</button>
+              </div>
+              <div id="overviewTimelinePreview"></div>
+            </article>
+
+            <article class="card card-accent--purple">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Corporate Fact Sheet</h3>
+                  <p class="card__subtitle">Confirmed attributes from source filings</p>
+                </div>
+              </div>
+              <dl class="fact-list" id="overviewFactSheet"></dl>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================== TAB 2: FINANCIAL PERFORMANCE =================== -->
+        <section class="view-panel" id="panel-financial-performance" role="tabpanel" aria-labelledby="tab-financial-performance" data-section-panel="financial-performance" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Financial Performance</h2>
+              <p class="section-subtitle">
+                8 interactive visualizations in normalized INR.
+                <span class="unit-ref-chip">1L = ₹1,00,000 · 1Cr = ₹1,00,00,000</span>
+              </p>
+            </div>
+            <div class="toolbar">
+              <div class="fy-filter" role="group" aria-label="Filter by financial year">
+                <label class="fy-filter__label" for="financialYearSelect">Year</label>
+                <select id="financialYearSelect" class="fy-filter__select" aria-label="Select financial year">
+                  <option value="all">All Years</option>
+                </select>
+                <button type="button" id="resetYearFilterBtn" class="fy-filter__reset" hidden>Reset</button>
+              </div>
+              <div class="segmented" id="fpViewTabs" role="group" aria-label="Focus chart view">
+                <button type="button" class="segmented__btn is-active" data-fp-view="all">All (8)</button>
+                <button type="button" class="segmented__btn" data-fp-view="revenue">Revenue</button>
+                <button type="button" class="segmented__btn" data-fp-view="profit">Profit</button>
+                <button type="button" class="segmented__btn" data-fp-view="margin">Margin</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Period-Aware KPI Strip -->
+          <div class="period-indicator-row">
+            <span class="period-indicator__label" id="financialPeriodLabel">Showing latest available period</span>
+            <span class="period-indicator__hint">Click any chart bar or table row to highlight a financial year</span>
+          </div>
+          <div class="overview-kpi-layout section-gap" id="financialKpiGrid" aria-label="Financial summary KPIs"></div>
+
+          <!-- Selected Year Detail Card (only visible when a specific FY is picked) -->
+          <article class="card fy-detail-card section-gap" id="selectedYearDetailCard" hidden>
+            <div class="card__header">
+              <div>
+                <div class="fy-detail-card__title-row">
+                  <h3 class="card__title" id="selectedYearTitle">FY —</h3>
+                  <span class="badge badge--neutral" id="selectedYearBadge">—</span>
+                </div>
+                <p class="card__subtitle" id="selectedYearSubtitle">Filing summary</p>
+              </div>
+              <button type="button" class="btn-secondary" id="clearYearSelectionBtn">Show all years</button>
+            </div>
+            <div id="selectedYearDetailBody"></div>
+          </article>
+
+          <!-- 8 COLOURFUL INTERACTIVE CHARTS — 2-COLUMN DESKTOP GRID -->
+          <div class="fp-chart-grid section-gap" id="fpChartGrid">
+            <!-- 1. Revenue Trend -->
+            <article class="card fp-chart-card fp-accent--indigo" data-fp-groups="all revenue">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--indigo"></span>Revenue Trend</h3>
+                  <p class="card__subtitle">Yearly revenue with green growth and red decline markers.</p>
+                </div>
+                <div class="series-toggles" role="group" aria-label="Revenue trend chart type">
+                  <button type="button" class="series-toggle is-active" data-fp-type="fpRevenueTrendChart:line">Line</button>
+                  <button type="button" class="series-toggle" data-fp-type="fpRevenueTrendChart:bar">Bar</button>
+                </div>
+              </div>
+              <div class="fp-chart-surface fp-surface--indigo">
+                <div class="fp-chart-stage">
+                  <canvas id="fpRevenueTrendChart" aria-label="Yearly revenue trend chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpRevenueTrendEmpty" hidden>
+                    <h4 class="empty-state__title">No revenue data</h4>
+                    <p class="empty-state__desc">Add accounts filings to display yearly revenue.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#4338ca;"></i>Revenue</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#059669;"></i>Growth</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#dc2626;"></i>Decline</span>
+              </div>
+            </article>
+
+            <!-- 2. Profit & Loss Analysis -->
+            <article class="card fp-chart-card fp-accent--emerald" data-fp-groups="all profit">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--emerald"></span>Profit &amp; Loss Analysis</h3>
+                  <p class="card__subtitle">Green bars for profits and red bars below zero for losses.</p>
+                </div>
+                <div class="series-toggles" role="group" aria-label="Profit and loss chart type">
+                  <button type="button" class="series-toggle is-active" data-fp-type="fpProfitLossChart:bar">Bar</button>
+                  <button type="button" class="series-toggle" data-fp-type="fpProfitLossChart:line">Line</button>
+                </div>
+              </div>
+              <div class="fp-chart-surface fp-surface--emerald">
+                <div class="fp-chart-stage">
+                  <canvas id="fpProfitLossChart" aria-label="Yearly profit and loss chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpProfitLossEmpty" hidden>
+                    <h4 class="empty-state__title">No profit data</h4>
+                    <p class="empty-state__desc">Add profit or loss filings to populate this chart.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#10b981;"></i>Profit</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#ef4444;"></i>Loss</span>
+                <span class="fp-pill fp-pill--muted">Gap = missing year</span>
+              </div>
+            </article>
+
+            <!-- 3. Revenue vs Profit (Dual-Axis Combined Bar + Line) -->
+            <article class="card fp-chart-card fp-accent--blue" data-fp-groups="all revenue profit">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--blue"></span>Revenue vs. Profit</h3>
+                  <p class="card__subtitle">Dual-scale comparison pairing revenue bars with the profit line.</p>
+                </div>
+                <span class="badge badge--info">Dual Axis</span>
+              </div>
+              <div class="fp-chart-surface fp-surface--blue">
+                <div class="fp-chart-stage">
+                  <canvas id="fpComboChart" aria-label="Combined revenue bar and profit line chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpComboEmpty" hidden>
+                    <h4 class="empty-state__title">No comparison data</h4>
+                    <p class="empty-state__desc">Requires reported revenue and profit figures.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#2563eb;"></i>Revenue (left axis)</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#d97706;"></i>Profit / Loss (right axis)</span>
+              </div>
+            </article>
+
+            <!-- 4. Profit Margin -->
+            <article class="card fp-chart-card fp-accent--teal" data-fp-groups="all margin profit">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--teal"></span>Profit Margin (%)</h3>
+                  <p class="card__subtitle">Net profit margin per year with negative margins highlighted in red.</p>
+                </div>
+                <div class="series-toggles" role="group" aria-label="Profit margin chart type">
+                  <button type="button" class="series-toggle is-active" data-fp-type="fpMarginChart:line">Line</button>
+                  <button type="button" class="series-toggle" data-fp-type="fpMarginChart:bar">Bar</button>
+                </div>
+              </div>
+              <div class="fp-chart-surface fp-surface--teal">
+                <div class="fp-chart-stage">
+                  <canvas id="fpMarginChart" aria-label="Yearly net profit margin line chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpMarginEmpty" hidden>
+                    <h4 class="empty-state__title">No margin data</h4>
+                    <p class="empty-state__desc">Margins calculate once valid revenue and profit load.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#0d9488;"></i>Positive margin</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#ef4444;"></i>Negative margin</span>
+              </div>
+            </article>
+
+            <!-- 5. Year-on-Year Revenue Growth -->
+            <article class="card fp-chart-card fp-accent--amber" data-fp-groups="all revenue margin">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--amber"></span>Year-on-Year Revenue Growth</h3>
+                  <p class="card__subtitle">Consecutive years only — skips FY 2021-22 across missing FY 2020-21.</p>
+                </div>
+                <span class="badge badge--warning" id="fpGrowthBadge">YoY %</span>
+              </div>
+              <div class="fp-chart-surface fp-surface--amber">
+                <div class="fp-chart-stage">
+                  <canvas id="fpGrowthChart" aria-label="Year-over-year revenue growth percentage chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpGrowthEmpty" hidden>
+                    <h4 class="empty-state__title">Insufficient consecutive years</h4>
+                    <p class="empty-state__desc">Needs at least two adjacent reported years.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row" id="fpGrowthLegend">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#10b981;"></i>Growth</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#ef4444;"></i>Decline</span>
+                <span class="fp-pill fp-pill--warn">⚠ Verify FY24 unit scale</span>
+              </div>
+            </article>
+
+            <!-- 6. Financial Performance Distribution (Doughnut) -->
+            <article class="card fp-chart-card fp-accent--rose" data-fp-groups="all profit margin">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--emerald"></span>Profitable vs. Loss Years</h3>
+                  <p class="card__subtitle">Share of reported financial years closing in profit versus loss.</p>
+                </div>
+                <span class="badge badge--positive" id="fpDistBadge">—</span>
+              </div>
+              <div class="fp-chart-surface fp-surface--neutral fp-doughnut-wrap">
+                <div class="fp-doughnut-stage">
+                  <canvas id="fpDistributionChart" aria-label="Profitable versus loss-making years doughnut chart" role="img"></canvas>
+                  <div class="fp-doughnut-center" id="fpDoughnutCenter">
+                    <span class="fp-doughnut-center__val">—</span>
+                    <span class="fp-doughnut-center__lbl">Years</span>
+                  </div>
+                  <div class="empty-state empty-state--compact" id="fpDistributionEmpty" hidden>
+                    <h4 class="empty-state__title">No years reported</h4>
+                  </div>
+                </div>
+                <div class="fp-dist-counts" id="fpDistCounts"></div>
+              </div>
+              <div class="fp-legend-row">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#10b981;"></i>Profitable</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#ef4444;"></i>Loss-making</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#cbd5e1;"></i>Missing FY</span>
+              </div>
+            </article>
+
+            <!-- 7. Original vs Revised Accounts (FY 2021-22) -->
+            <article class="card fp-chart-card fp-accent--violet" data-fp-groups="all revenue profit">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--violet"></span>Original vs. Revised Accounts</h3>
+                  <p class="card__subtitle" id="fpRevisedSubtitle">FY 2021-22 comparison keeping original filing alongside revised active values.</p>
+                </div>
+                <span class="badge badge--info" id="fpRevisedBadge">Revised</span>
+              </div>
+              <div class="fp-chart-surface fp-surface--violet">
+                <div class="fp-chart-stage">
+                  <canvas id="fpRevisedChart" aria-label="Original versus revised FY 2021-22 grouped bar chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpRevisedEmpty" hidden>
+                    <h4 class="empty-state__title">No revised accounts</h4>
+                    <p class="empty-state__desc">Appears when a year has both original and revised filings.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row" id="fpRevisedLegend">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#64748b;"></i>Original (S1166)</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#7c3aed;"></i>Revised (S1171)</span>
+              </div>
+            </article>
+
+            <!-- 8. Revenue Recovery Spotlight (FY 2022-23 to FY 2024-25) -->
+            <article class="card fp-chart-card fp-accent--sky" data-fp-groups="all revenue">
+              <div class="card__header fp-card-head">
+                <div>
+                  <h3 class="card__title"><span class="fp-dot fp-dot--sky"></span>Revenue Recovery Spotlight</h3>
+                  <p class="card__subtitle" id="fpRecoverySubtitle">3-year drop-and-rebound view across the latest three reported years.</p>
+                </div>
+                <div class="series-toggles" role="group" aria-label="Recovery chart type">
+                  <button type="button" class="series-toggle is-active" data-fp-type="fpRecoveryChart:bar">Bar</button>
+                  <button type="button" class="series-toggle" data-fp-type="fpRecoveryChart:line">Line</button>
+                </div>
+              </div>
+              <div class="fp-chart-surface fp-surface--sky">
+                <div class="fp-chart-stage">
+                  <canvas id="fpRecoveryChart" aria-label="Three-year revenue decline and recovery spotlight chart" role="img"></canvas>
+                  <div class="empty-state empty-state--compact" id="fpRecoveryEmpty" hidden>
+                    <h4 class="empty-state__title">Needs 3 recent years</h4>
+                    <p class="empty-state__desc">Populates automatically with at least 3 reported fiscal years.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-legend-row" id="fpRecoveryLegend">
+                <span class="fp-pill"><i class="fp-swatch" style="background:#2563eb;"></i>Prior Peak</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#ef4444;"></i>Drop Year</span>
+                <span class="fp-pill"><i class="fp-swatch" style="background:#059669;"></i>Recovery Peak</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Compact Financial Summary Ledger -->
+          <article class="card">
+            <div class="card__header">
+              <div>
+                <h3 class="card__title">Financial Summary Table</h3>
+                <p class="card__subtitle">Click any row to highlight that year across charts and KPIs</p>
+              </div>
+            </div>
+            <div class="table-wrap" id="financialTableContainer"></div>
+          </article>
+        </section>
+
+        <!-- =================== TAB 3: COMPANY TIMELINE =================== -->
+        <section class="view-panel" id="panel-company-timeline" role="tabpanel" aria-labelledby="tab-company-timeline" data-section-panel="company-timeline" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Company Story Timeline</h2>
+              <p class="section-subtitle">Grouped by actual filing year — click any milestone to open complete filing details in the inspector.</p>
+            </div>
+            <div class="filter-pills" id="timelineFilters" role="group" aria-label="Filter timeline events">
+              <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="registration">Formation</button>
+              <button type="button" class="filter-pill" data-filter="financial">Financials</button>
+              <button type="button" class="filter-pill" data-filter="funding">Funding</button>
+              <button type="button" class="filter-pill" data-filter="loan">Loans</button>
+              <button type="button" class="filter-pill" data-filter="director">Directors</button>
+            </div>
+          </div>
+
+          <article class="card section-gap">
+            <div class="card__header">
+              <div>
+                <h3 class="card__title">Chronological Event Ledger</h3>
+                <p class="card__subtitle" id="timelineCountLabel">Ordered by actual filing date from data/filings.json</p>
+              </div>
+              <div class="chart-legend-hint">
+                <span class="legend-dot legend-dot--green"></span> Confirmed
+                <span class="legend-dot legend-dot--amber"></span> Data Warning
+                <span class="legend-dot legend-dot--red"></span> Loss
+              </div>
+            </div>
+            <div class="timeline-grouped" id="timelineContainer"></div>
+          </article>
+
+          <article class="card card-accent--purple section-gap" id="revisedComparisonSection" hidden>
+            <div class="card__header">
+              <div>
+                <h3 class="card__title">
+                  Original vs. Revised Accounts Comparison
+                  <span class="term-tip" tabindex="0" role="button" aria-label="About revised accounts">?
+                    <span class="term-tip__popover" role="tooltip">Revised accounts supersede an earlier filing for the same financial year. Charts and KPIs use revised values while preserving originals for audit.</span>
+                  </span>
+                </h3>
+                <p class="card__subtitle">Side-by-side comparison — original and revised figures are never summed</p>
+              </div>
+              <span class="badge badge--info" id="revisedComparisonBadge">Revised</span>
+            </div>
+            <div id="revisedComparisonContainer"></div>
+          </article>
+
+          <div class="grid-two">
+            <article class="card card-accent--purple">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Director History</h3>
+                  <p class="card__subtitle">Appointments and departures from verified records</p>
+                </div>
+                <span class="badge badge--neutral" id="knownDirectorsCountBadge">0 known</span>
+              </div>
+              <div id="directorHistoryContainer"></div>
+            </article>
+
+            <article class="card card-accent--amber">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Funding &amp; Loan Activity</h3>
+                  <p class="card__subtitle">Equity capital and debt filings (non-revenue)</p>
+                </div>
+              </div>
+              <div id="fundingLoanContainer"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================== TAB 4: RISK & INSIGHTS =================== -->
+        <section class="view-panel" id="panel-risk-insights" role="tabpanel" aria-labelledby="tab-risk-insights" data-section-panel="risk-insights" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Risk &amp; Business Insights</h2>
+              <p class="section-subtitle">Plain-English observations explaining what happened, why it matters, and how each record was handled.</p>
+            </div>
+          </div>
+
+          <article class="card severity-overview section-gap" id="riskSummaryStrip"></article>
+
+          <div class="findings-filter-bar section-gap-sm" id="findingsFilterBar" role="group" aria-label="Filter risk and business insights">
+            <button type="button" class="filter-pill is-active" data-finding-filter="all">All</button>
+            <button type="button" class="filter-pill" data-finding-filter="cat:financial">Financial</button>
+            <button type="button" class="filter-pill" data-finding-filter="cat:filing">Filing Issues</button>
+            <button type="button" class="filter-pill" data-finding-filter="cat:structure">Company Structure</button>
+            <span class="filter-divider" aria-hidden="true"></span>
+            <button type="button" class="filter-pill" data-finding-filter="sev:high">High</button>
+            <button type="button" class="filter-pill" data-finding-filter="sev:medium">Medium</button>
+            <button type="button" class="filter-pill" data-finding-filter="sev:informational">Informational</button>
+          </div>
+
+          <div class="findings-grid section-gap" id="findingsGrid"></div>
+
+          <aside class="advisory-note" aria-label="Analytical scope note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="11" x2="12" y2="16" />
+              <circle cx="12" cy="7.5" r="0.6" fill="currentColor" />
+            </svg>
+            <p>
+              <strong>Analytical scope:</strong> All findings are rule-based observations derived solely from
+              <code>data/filings.json</code>. Unusual movements require source document verification and never imply fraud or wrongdoing.
+            </p>
+          </aside>
+        </section>
+
+        <!-- =================== TAB 5: DATA QUALITY =================== -->
+        <section class="view-panel" id="panel-data-quality" role="tabpanel" aria-labelledby="tab-data-quality" data-section-panel="data-quality" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Data Quality Report</h2>
+              <p class="section-subtitle">Executive audit of record integrity, normalization actions, missing periods, and cleaning decisions.</p>
+            </div>
+          </div>
+
+          <!-- Visual Quality Scorecard -->
+          <article class="card dq-scorecard section-gap" id="dqScorecard"></article>
+
+          <div class="dq-metrics-grid section-gap" id="dataQualityKpiGrid"></div>
+
+          <article class="card section-gap">
+            <div class="card__header">
+              <div>
+                <h3 class="card__title">Detected Issues &amp; Handling Log</h3>
+                <p class="card__subtitle">How each discrepancy or formatting inconsistency was processed</p>
+              </div>
+              <span class="badge badge--neutral" id="dqIssuesCountBadge">0 issues</span>
+            </div>
+            <div class="table-wrap" id="dataQualityIssuesTable"></div>
+          </article>
+
+          <div class="grid-asymmetric section-gap">
+            <article class="card">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Automated Validation Checks</h3>
+                  <p class="card__subtitle">Pass / attention summary across core dimensions</p>
+                </div>
+              </div>
+              <div class="table-wrap" id="dataQualityAuditTable"></div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Dataset Provenance</h3>
+                  <p class="card__subtitle">Source configuration and audit metadata</p>
+                </div>
+              </div>
+              <dl class="fact-list" id="dataQualityMetaList"></dl>
+            </article>
+          </div>
+
+          <details class="card transparency-panel" id="dataTransparencyPanel" open>
+            <summary class="transparency-panel__summary">
+              <div>
+                <h3 class="card__title">How we cleaned the data</h3>
+                <p class="card__subtitle">Plain-English explanation of every normalization, exclusion, and audit rule</p>
+              </div>
+              <svg class="transparency-panel__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="transparency-panel__body" id="dataTransparencyContent"></div>
+          </details>
+        </section>
+
+        <!-- =================== TAB 6: FILING EXPLORER =================== -->
+        <section class="view-panel" id="panel-filing-explorer" role="tabpanel" aria-labelledby="tab-filing-explorer" data-section-panel="filing-explorer" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Filing Explorer</h2>
+              <p class="section-subtitle">Search, filter, sort, and inspect any filing record in the slide-over audit drawer.</p>
+            </div>
+            <button type="button" class="btn-secondary" id="explorerSortBtn" data-sort="asc" aria-label="Toggle sort order by filing date">
+              Date: Oldest first ↑
+            </button>
+          </div>
+
+          <article class="card card-accent--blue">
+            <div class="explorer-toolbar">
+              <div class="explorer-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="search"
+                  id="explorerSearchInput"
+                  placeholder="Search by filing ID, form name, or FY (e.g. S1171, Loan, 2021-22)…"
+                  aria-label="Search filings by ID or form name"
+                />
+              </div>
+
+              <select id="explorerCategorySelect" class="explorer-select" aria-label="Filter filings by category">
+                <option value="all">All categories</option>
+                <option value="registration">Registration</option>
+                <option value="financial">Financial Filings</option>
+                <option value="funding">Funding</option>
+                <option value="loan">Loans</option>
+                <option value="director">Directors</option>
+              </select>
+
+              <select id="explorerYearSelect" class="explorer-select" aria-label="Filter filings by financial year">
+                <option value="all">All financial years</option>
+              </select>
+            </div>
+
+            <p class="explorer-meta-line" id="explorerCountSubtitle">Loading unique filings…</p>
+            <div class="table-wrap" id="filingExplorerContainer"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="footer__text">
+          <strong>Company Story</strong> · Financial Intelligence Dossier. Figures normalized strictly from <code>data/filings.json</code>.
+        </p>
+        <p class="footer__text footer__text--muted" id="footerSchemaInfo">Data format v1.1.0</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OVER INSPECTOR DRAWER / MODAL (for Filing Explorer & Timeline Events) -->
+  <div class="inspector-backdrop" id="inspectorBackdrop" hidden></div>
+  <aside
+    class="inspector-drawer"
+    id="inspectorDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inspectorTitle"
+    hidden
+  >
+    <div class="inspector-drawer__header">
+      <div>
+        <div class="inspector-drawer__eyebrow" id="inspectorEyebrow">Filing Record</div>
+        <h2 class="inspector-drawer__title" id="inspectorTitle">—</h2>
+      </div>
+      <button type="button" class="inspector-close" id="inspectorCloseBtn" aria-label="Close inspector drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="inspector-drawer__body" id="inspectorBody"></div>
+  </aside>
+</body>
+</html>

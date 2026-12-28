@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Company Story</title>
+  <meta name="description" content="Sign in or create an account to access saved profile features on Company Story." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script type="module" src="js/authPage.js"></script>
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- LEFT PANEL: Brand Story & Abstract Financial Graphic -->
+    <aside class="auth-visual" aria-label="Company Story overview">
+      <a href="index.html" class="auth-brand">
+        <svg width="34" height="34" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="authBrandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="55%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+          </defs>
+          <rect width="28" height="28" rx="8" fill="url(#authBrandGrad)" />
+          <path d="M6.8 18L11.4 13.4L14.8 16L21 9.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="21" cy="9.6" r="2.2" fill="#34D399" />
+        </svg>
+        <span>
+          <span class="auth-brand__name">Company Story</span>
+          <span class="auth-brand__tag">Intelligence Dossier</span>
+        </span>
+      </a>
+
+      <div class="auth-hero-copy">
+        <span class="auth-eyebrow">
+          <span class="auth-eyebrow__dot" aria-hidden="true"></span>
+          Financial Intelligence Platform
+        </span>
+        <h1 class="auth-headline">Turn raw company filings into clear business stories.</h1>
+        <p class="auth-subcopy">
+          Analyze multi-year financials, validate filing quality, spot timeline anomalies, and review audit-ready records — built for business owners, CAs, and lawyers.
+        </p>
+
+        <!-- Abstract Financial Dashboard Illustration -->
+        <div class="auth-graphic" aria-hidden="true">
+          <svg viewBox="0 0 420 190" fill="none">
+            <rect x="0" y="0" width="420" height="190" rx="12" fill="rgba(8,19,38,0.45)" />
+            <!-- Top pills -->
+            <rect x="18" y="18" width="90" height="10" rx="5" fill="rgba(147,197,253,0.45)" />
+            <rect x="332" y="16" width="70" height="14" rx="7" fill="rgba(16,185,129,0.28)" />
+            <circle cx="344" cy="23" r="3" fill="#34D399" />
+            <!-- Mini KPI Cards -->
+            <rect x="18" y="42" width="120" height="44" rx="8" fill="rgba(37,99,235,0.32)" stroke="rgba(147,197,253,0.35)" />
+            <rect x="28" y="52" width="54" height="6" rx="3" fill="#BFDBFE" />
+            <rect x="28" y="64" width="78" height="11" rx="4" fill="#FFFFFF" />
+            <rect x="150" y="42" width="120" height="44" rx="8" fill="rgba(16,185,129,0.22)" stroke="rgba(110,231,183,0.32)" />
+            <rect x="160" y="52" width="50" height="6" rx="3" fill="#A7F3D0" />
+            <rect x="160" y="64" width="66" height="11" rx="4" fill="#6EE7B7" />
+            <rect x="282" y="42" width="120" height="44" rx="8" fill="rgba(124,58,237,0.24)" stroke="rgba(196,181,253,0.32)" />
+            <rect x="292" y="52" width="56" height="6" rx="3" fill="#DDD6FE" />
+            <rect x="292" y="64" width="48" height="11" rx="4" fill="#C4B5FD" />
+            <!-- Chart Bars + Trend Line -->
+            <line x1="22" y1="162" x2="398" y2="162" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+            <rect x="34" y="138" width="24" height="24" rx="4" fill="#3B82F6" opacity="0.85" />
+            <rect x="82" y="122" width="24" height="40" rx="4" fill="#2563EB" opacity="0.9" />
+            <rect x="130" y="108" width="24" height="54" rx="4" fill="#0D9488" opacity="0.92" />
+            <rect x="178" y="132" width="24" height="30" rx="4" fill="#F43F5E" opacity="0.85" />
+            <rect x="226" y="156" width="24" height="6" rx="3" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.3)" stroke-dasharray="3 2" />
+            <rect x="274" y="100" width="24" height="62" rx="4" fill="#7C3AED" opacity="0.9" />
+            <rect x="322" y="114" width="24" height="48" rx="4" fill="#F59E0B" opacity="0.9" />
+            <rect x="370" y="92" width="24" height="70" rx="4" fill="#10B981" />
+            <path d="M46 136 L94 118 L142 104 L190 128 M286 96 L334 110 L382 88" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="382" cy="88" r="4.5" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <ul class="auth-features">
+        <li class="auth-feature">
+          <strong>8 Visual Charts</strong>
+          Trends, P&amp;L, margins, and recovery
+        </li>
+        <li class="auth-feature">
+          <strong>Data Integrity</strong>
+          Duplicates, gaps &amp; revisions flagged
+        </li>
+        <li class="auth-feature">
+          <strong>Public Demo</strong>
+          Explore without creating an account
+        </li>
+      </ul>
+    </aside>
+
+    <!-- RIGHT PANEL: Auth Form Card -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <!-- Setup notice (only displayed if Firebase keys are still placeholders) -->
+        <div class="auth-alert auth-alert--warning" id="configNotice" role="alert" hidden>
+          <strong>Firebase setup required:</strong> Add your Web App keys in <code>js/firebase.js</code> to enable live sign-in. You can still click <strong>Explore Demo</strong> below to view the dashboard.
+        </div>
+
+        <!-- Global Feedback Alert -->
+        <div class="auth-alert" id="authFeedback" role="alert" aria-live="polite" hidden></div>
+
+        <!-- 1. LOGIN VIEW -->
+        <section class="auth-view" id="loginView" aria-labelledby="loginHeading">
+          <h2 class="auth-card__title" id="loginHeading">Welcome back</h2>
+          <p class="auth-card__subtitle">Sign in to manage your Company Story profile and verified access.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email address</label>
+              <input class="form-input" type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@company.com" required />
+              <p class="field-error" id="loginEmailError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <input class="form-input form-input--with-toggle" type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password">Show</button>
+              </div>
+              <p class="field-error" id="loginPasswordError" hidden></p>
+            </div>
+
+            <div class="form-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="link-btn" data-show-view="forgot">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="btn-primary" id="loginSubmitBtn">Sign In</button>
+          </form>
+
+          <div class="auth-divider">or</div>
+
+          <button type="button" class="btn-google" id="googleLoginBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09a6.97 6.97 0 0 1 0-4.18V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <a href="index.html" class="btn-demo">
+            Explore Demo — Tarangini Packaging →
+          </a>
+
+          <p class="auth-footer-switch">
+            New to Company Story?
+            <button type="button" class="link-btn" data-show-view="signup">Create an account</button>
+          </p>
+        </section>
+
+        <!-- 2. SIGNUP VIEW -->
+        <section class="auth-view" id="signupView" aria-labelledby="signupHeading" hidden>
+          <h2 class="auth-card__title" id="signupHeading">Create account</h2>
+          <p class="auth-card__subtitle">Register with your email — we’ll send a real verification link right away.</p>
+
+          <form id="signupForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="signupName">Full name</label>
+              <input class="form-input" type="text" id="signupName" name="name" autocomplete="name" placeholder="e.g. Meera Joshi" required />
+              <p class="field-error" id="signupNameError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupEmail">Email address</label>
+              <input class="form-input" type="email" id="signupEmail" name="email" autocomplete="email" placeholder="you@company.com" required />
+              <p class="field-error" id="signupEmailError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupPassword">Password</label>
+              <div class="input-wrap">
+                <input class="form-input form-input--with-toggle" type="password" id="signupPassword" name="password" autocomplete="new-password" placeholder="Min. 8 chars, mixed case & number" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="signupPassword" aria-label="Show password">Show</button>
+              </div>
+              <div class="pw-strength" aria-live="polite">
+                <div class="pw-strength__bar"><div class="pw-strength__fill" id="pwStrengthFill"></div></div>
+                <div class="pw-strength__meta">
+                  <span id="pwStrengthLabel">Enter a strong password</span>
+                  <span id="pwStrengthHint">8+ chars, Aa, 0-9, !@#</span>
+                </div>
+              </div>
+              <p class="field-error" id="signupPasswordError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupConfirm">Confirm password</label>
+              <div class="input-wrap">
+                <input class="form-input form-input--with-toggle" type="password" id="signupConfirm" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter password" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="signupConfirm" aria-label="Show confirm password">Show</button>
+              </div>
+              <p class="field-error" id="signupConfirmError" hidden></p>
+            </div>
+
+            <button type="submit" class="btn-primary" id="signupSubmitBtn">Create Account</button>
+          </form>
+
+          <div class="auth-divider">or</div>
+
+          <button type="button" class="btn-google" id="googleSignupBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09a6.97 6.97 0 0 1 0-4.18V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+            </svg>
+            <span>Sign up with Google</span>
+          </button>
+
+          <p class="auth-footer-switch">
+            Already have an account?
+            <button type="button" class="link-btn" data-show-view="login">Sign in</button>
+          </p>
+        </section>
+
+        <!-- 3. FORGOT PASSWORD VIEW -->
+        <section class="auth-view" id="forgotView" aria-labelledby="forgotHeading" hidden>
+          <h2 class="auth-card__title" id="forgotHeading">Reset your password</h2>
+          <p class="auth-card__subtitle">Enter your registered email and we’ll send a password reset link via Firebase.</p>
+
+          <form id="forgotForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="forgotEmail">Registered email</label>
+              <input class="form-input" type="email" id="forgotEmail" name="email" autocomplete="email" placeholder="you@company.com" required />
+              <p class="field-error" id="forgotEmailError" hidden></p>
+            </div>
+            <button type="submit" class="btn-primary" id="forgotSubmitBtn">Send Reset Email</button>
+          </form>
+
+          <p class="auth-footer-switch">
+            Remembered your password?
+            <button type="button" class="link-btn" data-show-view="login">Back to sign in</button>
+          </p>
+        </section>
+
+        <!-- 4. EMAIL VERIFICATION PENDING VIEW -->
+        <section class="auth-view" id="verifyView" aria-labelledby="verifyHeading" hidden>
+          <div class="verify-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <h2 class="auth-card__title" id="verifyHeading">Verify your email</h2>
+          <p class="auth-card__subtitle">
+            We sent a verification link to <strong id="verifyEmailTarget">your email address</strong>. Open that link to activate your protected profile features.
+          </p>
+
+          <div class="verify-actions">
+            <button type="button" class="btn-primary" id="checkVerifiedBtn">I’ve Verified — Check Status</button>
+            <button type="button" class="btn-outline" id="resendVerifyBtn">Resend Verification Email</button>
+            <a href="index.html" class="btn-demo">Explore Demo Dashboard →</a>
+            <button type="button" class="link-btn" id="verifySignOutBtn" style="margin-top:0.35rem;">Sign out &amp; use another account</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
