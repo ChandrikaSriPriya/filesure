@@ -1,0 +1,22 @@
+{
+  "name": "companystory-otp-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local & Render-ready Node.js Express backend for 6-digit email OTP verification using Firebase Admin SDK, Firestore, and Gmail SMTP.",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.0",
+    "nodemailer": "^6.10.0"
+  }
+}

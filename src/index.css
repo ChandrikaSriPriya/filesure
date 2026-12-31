@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary brand palette: Deep Navy & Indigo */
+  --color-navy-950: #0a1226;
+  --color-navy-900: #0f1d3d;
+  --color-navy-800: #162a57;
+  --color-navy-700: #1f3973;
+
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+
+  /* Supporting palette */
+  --color-brand-teal: #0d9488;
+  --color-brand-green: #059669;
+  --color-brand-orange: #ea580c;
+  --color-brand-purple: #7c3aed;
+  --color-brand-red: #dc2626;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Elevated soft shadows */
+  --shadow-card: 0 1px 2px 0 rgb(15 29 61 / 0.04), 0 8px 24px -12px rgb(15 29 61 / 0.08);
+  --shadow-nav: 0 1px 0 0 rgb(15 29 61 / 0.06), 0 4px 16px -8px rgb(15 29 61 / 0.06);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle SaaS ambient background */
+.app-canvas {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 0% 0%, rgb(79 70 229 / 0.06) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgb(13 148 136 / 0.06) 0px, transparent 44%),
+    radial-gradient(at 50% 100%, rgb(124 58 237 / 0.03) 0px, transparent 52%);
+}
+
+/* Refined tabular digits for future financial readouts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

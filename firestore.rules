@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users may read, create, and update ONLY their own profile document.
+    // Passwords are NEVER stored in Firestore (managed by Firebase Auth).
+    // Clients cannot spoof emailVerified or verifiedAt directly.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && !('password' in request.resource.data)
+        && (!('emailVerified' in request.resource.data) || request.resource.data.emailVerified == false);
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && !('password' in request.resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['emailVerified', 'verifiedAt']);
+      allow delete: if false;
+    }
+
+    // OTP hashes and rate-limit records are strictly backend (Admin SDK) only.
+    match /emailOtps/{docId} {
+      allow read, write: if false;
+    }
+
+    match /otpRateLimits/{docId} {
+      allow read, write: if false;
+    }
+
+    // Deny all other access by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
